@@ -52,8 +52,10 @@ TOOLS = [
     {
         "name": "submit_diagnosis",
         "description": "Hand in the final diagnosis. Call this once, when the evidence supports it.",
+        "strict": True,  # the API enforces the schema, so no field can be left out
         "input_schema": {
             "type": "object",
+            "additionalProperties": False,  # required by strict
             "properties": {
                 "category": {"type": "string", "enum": CATEGORIES},
                 "root_cause": {"type": "string", "description": "What went wrong and why, in 1-3 sentences."},
@@ -71,6 +73,9 @@ TOOLS = [
 ]
 
 _SECRETS = re.compile(r"(?i)\b(password|passwd|token|secret|api[_-]?key)(\s*[=:]\s*)\S+")
+
+# The model sometimes writes tool-call tags into a field's text. Only our own field names count, so C++ is safe.
+_LEAKED_TAG = re.compile(rf"\s*(</({'|'.join(TOOLS[-1]['input_schema']['required'])})>|<parameter name=\").*", re.DOTALL)
 
 
 def redact(text: str) -> str:
@@ -127,9 +132,17 @@ class Toolbox:
 
     def _tool_submit_diagnosis(self, **diagnosis: str) -> str:
         required = TOOLS[-1]["input_schema"]["required"]
-        missing = [key for key in required if not str(diagnosis.get(key, "")).strip()]
+        clean = {key: _LEAKED_TAG.sub("", str(value)) for key, value in diagnosis.items()}
+        missing = [key for key in required if not clean.get(key, "").strip()]
         if missing:
-            raise ValueError(f"missing fields: {', '.join(missing)}")
+            message = f"missing fields: {', '.join(missing)}"
+            # Seen in evals: a field written as a tag inside another field's text. Say so, or the model repeats it.
+            for key in missing:
+                for other, value in diagnosis.items():
+                    if f'<parameter name="{key}">' in str(value):
+                        message += f". You put {key} inside the text of {other}; send it as its own field, without tags"
+            raise ValueError(message)
+        diagnosis = clean
         if diagnosis["category"] not in CATEGORIES:
             raise ValueError(f"category must be one of {CATEGORIES}")
         # The key guardrail: a quote that is not in the material is rejected.

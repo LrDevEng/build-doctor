@@ -1,6 +1,7 @@
 """Tests for the agent code. A scripted fake replaces the model, so they are free and repeatable."""
 
 import json
+import runpy
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
@@ -63,9 +64,45 @@ def test_invented_evidence_is_rejected(median):
     assert client.requests[1]["messages"][-1]["content"][0]["is_error"]
 
 
+def test_field_inside_another_field_is_explained(median):
+    garbled = {key: value for key, value in GOOD.items() if key != "file"}
+    garbled["root_cause"] += '</root_cause>\n<parameter name="file">CMakeLists.txt'
+    text, is_error = Toolbox(median).run("submit_diagnosis", garbled)
+    assert is_error and "You put file inside the text of root_cause" in text
+
+
+def test_leaked_tags_are_cut_off(median):
+    cause = "std::vector<double> is not </b> closed"  # other angle brackets must survive
+    leaked = {**GOOD, "root_cause": cause + '</root_cause>\n<parameter name="file">CMakeLists.txt'}
+    toolbox = Toolbox(median)
+    assert toolbox.run("submit_diagnosis", leaked) == ("accepted", False)
+    assert toolbox.diagnosis == {**GOOD, "root_cause": cause}
+
+
 def test_agent_gives_up_after_turn_limit(median):
     with pytest.raises(TriageError, match="no diagnosis"):
         diagnose(median, client=FakeClient())
+
+
+def test_missed_run_is_explained(median):
+    fake = {**GOOD, "evidence": "error: the moon is in the wrong phase"}
+    with pytest.raises(TriageError) as caught:
+        diagnose(median, client=FakeClient(("submit_diagnosis", fake)))
+    assert caught.value.tokens == 12 * 15
+    explain_miss = runpy.run_path(str(REPO / "evals" / "run.py"))["explain_miss"]
+    row = {"category_ok": False, "file_ok": False, "error": str(caught.value), "steps": caught.value.steps}
+    text = explain_miss(row, {"category": "link_error", "files": ["CMakeLists.txt"]})
+    assert "the moon is in the wrong phase" in text
+    assert "rejected: evidence was not found" in text
+    assert "[2] no tool call, said: 'hmm'" in text
+
+
+def test_wrong_answer_is_explained():
+    explain_miss = runpy.run_path(str(REPO / "evals" / "run.py"))["explain_miss"]
+    row = {"category_ok": True, "file_ok": False, "diagnosis": {**GOOD, "file": "cpp/tests/test_median.cpp"}}
+    text = explain_miss(row, {"category": "link_error", "files": ["CMakeLists.txt"]})
+    assert "file: expected CMakeLists.txt, got cpp/tests/test_median.cpp" in text
+    assert "category:" not in text
 
 
 @pytest.mark.parametrize("path", ["/etc/passwd", "../x", "cpp/../jenkins/.env", "evals/cases/add-median/expected.json"])
