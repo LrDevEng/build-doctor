@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="6"
+	failures="2"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-27T23:49:48"
+	>
+	<testcase name="MovingAverage.AveragesPartialWindow" classname="MovingAverage.AveragesPartialWindow" time="0.0105421" status="run">
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = MovingAverage.AveragesPartialWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MovingAverage
+[ RUN      ] MovingAverage.AveragesPartialWindow
+[       OK ] MovingAverage.AveragesPartialWindow (0 ms)
+[----------] 1 test from MovingAverage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="MovingAverage.DropsSamplesOutsideWindow" classname="MovingAverage.DropsSamplesOutsideWindow" time="0.217757" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = MovingAverage.DropsSamplesOutsideWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MovingAverage
+[ RUN      ] MovingAverage.DropsSamplesOutsideWindow
+=================================================================
+==21045==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000380 at pc 0x55fb99679e82 bp 0x7fff710d0f70 sp 0x7fff710d0f60
+WRITE of size 8 at 0x502000000380 thread T0
+    #0 0x55fb99679e81 in sensorlib::RingBuffer&lt;double&gt;::push(double const&amp;) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21
+    #1 0x55fb99679660 in sensorlib::MovingAverage::update(double) /home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:8
+    #2 0x55fb996678ba in MovingAverage_DropsSamplesOutsideWindow_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:17
+    #3 0x55fb996c2ba0 in void testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8cba0) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #4 0x55fb996ba322 in void testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84322) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #5 0x55fb99690a23 in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5aa23) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #6 0x55fb9969154d in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5b54d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #7 0x55fb99691f39 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5bf39) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #8 0x55fb996a33fc in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6d3fc) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #9 0x55fb996c3ca7 in bool testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8dca7) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #10 0x55fb996bb6c2 in bool testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x856c2) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #11 0x55fb996a18c3 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6b8c3) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #12 0x55fb9967bcb5 in RUN_ALL_TESTS() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45cb5) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #13 0x55fb9967bc9d in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45c9d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #14 0x7faf4922a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0x7faf4922a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0x55fb99667034 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x31034) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+
+0x502000000380 is located 0 bytes after 16-byte region [0x502000000370,0x502000000380)
+allocated by thread T0 here:
+    #0 0x7faf4a2fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55fb9967b896 in std::__new_allocator&lt;double&gt;::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55fb9967b6f3 in std::allocator_traits&lt;std::allocator&lt;double&gt; &gt;::allocate(std::allocator&lt;double&gt;&amp;, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x55fb9967b6f3 in std::_Vector_base&lt;double, std::allocator&lt;double&gt; &gt;::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381
+    #4 0x55fb9967b2d3 in std::_Vector_base&lt;double, std::allocator&lt;double&gt; &gt;::_M_create_storage(unsigned long) /usr/include/c++/13/bits/stl_vector.h:398
+    #5 0x55fb9967ad38 in std::_Vector_base&lt;double, std::allocator&lt;double&gt; &gt;::_Vector_base(unsigned long, std::allocator&lt;double&gt; const&amp;) /usr/include/c++/13/bits/stl_vector.h:335
+    #6 0x55fb9967a748 in std::vector&lt;double, std::allocator&lt;double&gt; &gt;::vector(unsigned long, std::allocator&lt;double&gt; const&amp;) /usr/include/c++/13/bits/stl_vector.h:557
+    #7 0x55fb99679a2b in sensorlib::RingBuffer&lt;double&gt;::RingBuffer(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:14
+    #8 0x55fb99679544 in sensorlib::MovingAverage::MovingAverage(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:5
+    #9 0x55fb99667872 in MovingAverage_DropsSamplesOutsideWindow_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:14
+    #10 0x55fb996c2ba0 in void testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8cba0) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #11 0x55fb996ba322 in void testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84322) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #12 0x55fb99690a23 in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5aa23) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #13 0x55fb9969154d in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5b54d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #14 0x55fb99691f39 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5bf39) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #15 0x55fb996a33fc in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6d3fc) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #16 0x55fb996c3ca7 in bool testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8dca7) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #17 0x55fb996bb6c2 in bool testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x856c2) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #18 0x55fb996a18c3 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6b8c3) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #19 0x55fb9967bcb5 in RUN_ALL_TESTS() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45cb5) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #20 0x55fb9967bc9d in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45c9d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #21 0x7faf4922a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0x7faf4922a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0x55fb99667034 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x31034) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21 in sensorlib::RingBuffer&lt;double&gt;::push(double const&amp;)
+Shadow bytes around the buggy address:
+  0x502000000100: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa 00 00
+  0x502000000180: fa fa 00 fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x502000000200: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa fd fd
+  0x502000000280: fa fa fd fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x502000000300: fa fa fd fa fa fa 00 fa fa fa 00 00 fa fa 00 00
+=&gt;0x502000000380:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==21045==ABORTING
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.StartsEmpty" classname="RingBuffer.StartsEmpty" time="0.00753977" status="run">
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.StartsEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.StartsEmpty
+[       OK ] RingBuffer.StartsEmpty (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.KeepsInsertionOrder" classname="RingBuffer.KeepsInsertionOrder" time="0.00685817" status="run">
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.KeepsInsertionOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.KeepsInsertionOrder
+[       OK ] RingBuffer.KeepsInsertionOrder (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.OverwritesOldestWhenFull" classname="RingBuffer.OverwritesOldestWhenFull" time="0.107537" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.OverwritesOldestWhenFull
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.OverwritesOldestWhenFull
+=================================================================
+==21048==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000037c at pc 0x558cbca12a2e bp 0x7ffee985ac20 sp 0x7ffee985ac10
+WRITE of size 4 at 0x50200000037c thread T0
+    #0 0x558cbca12a2d in sensorlib::RingBuffer&lt;int&gt;::push(int const&amp;) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21
+    #1 0x558cbca0e1ca in RingBuffer_OverwritesOldestWhenFull_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:24
+    #2 0x558cbca61ba0 in void testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8cba0) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #3 0x558cbca59322 in void testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84322) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #4 0x558cbca2fa23 in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5aa23) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #5 0x558cbca3054d in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5b54d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #6 0x558cbca30f39 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5bf39) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #7 0x558cbca423fc in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6d3fc) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #8 0x558cbca62ca7 in bool testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8dca7) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #9 0x558cbca5a6c2 in bool testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x856c2) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #10 0x558cbca408c3 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6b8c3) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #11 0x558cbca1acb5 in RUN_ALL_TESTS() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45cb5) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #12 0x558cbca1ac9d in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45c9d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #13 0x7f7d6982a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #14 0x7f7d6982a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #15 0x558cbca06034 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x31034) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+
+0x50200000037c is located 0 bytes after 12-byte region [0x502000000370,0x50200000037c)
+allocated by thread T0 here:
+    #0 0x7f7d6a8fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x558cbca16442 in std::__new_allocator&lt;int&gt;::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x558cbca15407 in std::allocator_traits&lt;std::allocator&lt;int&gt; &gt;::allocate(std::allocator&lt;int&gt;&amp;, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x558cbca15407 in std::_Vector_base&lt;int, std::allocator&lt;int&gt; &gt;::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381
+    #4 0x558cbca14d35 in std::_Vector_base&lt;int, std::allocator&lt;int&gt; &gt;::_M_create_storage(unsigned long) /usr/include/c++/13/bits/stl_vector.h:398
+    #5 0x558cbca13f2c in std::_Vector_base&lt;int, std::allocator&lt;int&gt; &gt;::_Vector_base(unsigned long, std::allocator&lt;int&gt; const&amp;) /usr/include/c++/13/bits/stl_vector.h:335
+    #6 0x558cbca13314 in std::vector&lt;int, std::allocator&lt;int&gt; &gt;::vector(unsigned long, std::allocator&lt;int&gt; const&amp;) /usr/include/c++/13/bits/stl_vector.h:557
+    #7 0x558cbca12207 in sensorlib::RingBuffer&lt;int&gt;::RingBuffer(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:14
+    #8 0x558cbca0e176 in RingBuffer_OverwritesOldestWhenFull_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:22
+    #9 0x558cbca61ba0 in void testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8cba0) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #10 0x558cbca59322 in void testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::Test, void&gt;(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84322) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #11 0x558cbca2fa23 in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5aa23) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #12 0x558cbca3054d in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5b54d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #13 0x558cbca30f39 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x5bf39) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #14 0x558cbca423fc in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6d3fc) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #15 0x558cbca62ca7 in bool testing::internal::HandleSehExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8dca7) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #16 0x558cbca5a6c2 in bool testing::internal::HandleExceptionsInMethodIfSupported&lt;testing::internal::UnitTestImpl, bool&gt;(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x856c2) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #17 0x558cbca408c3 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x6b8c3) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #18 0x558cbca1acb5 in RUN_ALL_TESTS() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45cb5) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #19 0x558cbca1ac9d in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45c9d) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+    #20 0x7f7d6982a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0x7f7d6982a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0x558cbca06034 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x31034) (BuildId: 08a811c3c106772ff6d85048005a7c33fa8dbc72)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21 in sensorlib::RingBuffer&lt;int&gt;::push(int const&amp;)
+Shadow bytes around the buggy address:
+  0x502000000080: fa fa 00 fa fa fa 00 fa fa fa fd fa fa fa fd fa
+  0x502000000100: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa 00 00
+  0x502000000180: fa fa 00 fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x502000000200: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa fd fd
+  0x502000000280: fa fa fd fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+=&gt;0x502000000300: fa fa fd fd fa fa 00 fa fa fa 00 00 fa fa 00[04]
+  0x502000000380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==21048==ABORTING
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.RejectsZeroCapacity" classname="RingBuffer.RejectsZeroCapacity" time="0.00727315" status="run">
+		<properties/>
+		<system-out>Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.RejectsZeroCapacity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.RejectsZeroCapacity
+[       OK ] RingBuffer.RejectsZeroCapacity (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+</testsuite>

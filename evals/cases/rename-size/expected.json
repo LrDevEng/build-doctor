@@ -1,0 +1,9 @@
+{
+  "commit_message": "Rename RingBuffer::size to count",
+  "category": "compile_error",
+  "files": [
+    "cpp/src/moving_average.cpp",
+    "cpp/include/sensorlib/ring_buffer.hpp"
+  ],
+  "explanation": "size() was renamed to count(), but moving_average.cpp still calls size()."
+}

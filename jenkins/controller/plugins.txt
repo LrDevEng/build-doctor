@@ -1,0 +1,7 @@
+configuration-as-code
+git
+junit
+matrix-auth
+pipeline-graph-view
+workflow-aggregator
+workflow-multibranch

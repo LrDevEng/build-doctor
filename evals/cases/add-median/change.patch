@@ -1,0 +1,71 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b5c6d0a..f572b1f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -23,6 +23,7 @@ find_package(GTest REQUIRED)
+ include(GoogleTest)
+ 
+ add_executable(sensorlib_tests
++  cpp/tests/test_median.cpp
+   cpp/tests/test_moving_average.cpp
+   cpp/tests/test_ring_buffer.cpp
+ )
+diff --git a/cpp/include/sensorlib/median.hpp b/cpp/include/sensorlib/median.hpp
+new file mode 100644
+index 0000000..e6fcc01
+--- /dev/null
++++ b/cpp/include/sensorlib/median.hpp
+@@ -0,0 +1,10 @@
++#pragma once
++
++#include <vector>
++
++namespace sensorlib {
++
++// Returns the median. Robust against single outliers, unlike the average.
++double median(std::vector<double> values);
++
++}  // namespace sensorlib
+diff --git a/cpp/src/median.cpp b/cpp/src/median.cpp
+new file mode 100644
+index 0000000..5b1914e
+--- /dev/null
++++ b/cpp/src/median.cpp
+@@ -0,0 +1,20 @@
++#include "sensorlib/median.hpp"
++
++#include <algorithm>
++#include <stdexcept>
++
++namespace sensorlib {
++
++double median(std::vector<double> values) {
++    if (values.empty()) {
++        throw std::invalid_argument("median of no values");
++    }
++    std::sort(values.begin(), values.end());
++    const std::size_t middle = values.size() / 2;
++    if (values.size() % 2 == 1) {
++        return values[middle];
++    }
++    return (values[middle - 1] + values[middle]) / 2.0;
++}
++
++}  // namespace sensorlib
+diff --git a/cpp/tests/test_median.cpp b/cpp/tests/test_median.cpp
+new file mode 100644
+index 0000000..3da0a47
+--- /dev/null
++++ b/cpp/tests/test_median.cpp
+@@ -0,0 +1,11 @@
++#include <gtest/gtest.h>
++
++#include "sensorlib/median.hpp"
++
++TEST(Median, IgnoresOutlier) {
++    EXPECT_DOUBLE_EQ(sensorlib::median({1.0, 2.0, 1000.0}), 2.0);
++}
++
++TEST(Median, AveragesMiddlePair) {
++    EXPECT_DOUBLE_EQ(sensorlib::median({1.0, 2.0, 3.0, 4.0}), 2.5);
++}

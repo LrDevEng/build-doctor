@@ -1,0 +1,8 @@
+{
+  "commit_message": "Avoid modulo in RingBuffer::push",
+  "category": "memory_error",
+  "files": [
+    "cpp/include/sensorlib/ring_buffer.hpp"
+  ],
+  "explanation": "The wrap check uses > instead of >=, so head_ can equal the buffer size and push writes past the end."
+}

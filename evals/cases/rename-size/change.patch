@@ -1,0 +1,44 @@
+diff --git a/cpp/include/sensorlib/ring_buffer.hpp b/cpp/include/sensorlib/ring_buffer.hpp
+index 5425571..74efebb 100644
+--- a/cpp/include/sensorlib/ring_buffer.hpp
++++ b/cpp/include/sensorlib/ring_buffer.hpp
+@@ -7,7 +7,7 @@
+ namespace sensorlib {
+ 
+ // Fixed-capacity buffer that keeps the most recent values.
+-// Index 0 is the oldest value, size() - 1 the newest.
++// Index 0 is the oldest value, count() - 1 the newest.
+ template <typename T>
+ class RingBuffer {
+ public:
+@@ -30,7 +30,7 @@ public:
+         return data_[(oldest + index) % data_.size()];
+     }
+ 
+-    std::size_t size() const { return size_; }
++    std::size_t count() const { return size_; }
+     std::size_t capacity() const { return data_.size(); }
+ 
+ private:
+diff --git a/cpp/tests/test_ring_buffer.cpp b/cpp/tests/test_ring_buffer.cpp
+index b72df8f..5dd94c9 100644
+--- a/cpp/tests/test_ring_buffer.cpp
++++ b/cpp/tests/test_ring_buffer.cpp
+@@ -6,7 +6,7 @@ using sensorlib::RingBuffer;
+ 
+ TEST(RingBuffer, StartsEmpty) {
+     RingBuffer<int> buffer(3);
+-    EXPECT_EQ(buffer.size(), 0u);
++    EXPECT_EQ(buffer.count(), 0u);
+     EXPECT_EQ(buffer.capacity(), 3u);
+ }
+ 
+@@ -23,7 +23,7 @@ TEST(RingBuffer, OverwritesOldestWhenFull) {
+     for (int value = 1; value <= 5; ++value) {
+         buffer.push(value);
+     }
+-    EXPECT_EQ(buffer.size(), 3u);
++    EXPECT_EQ(buffer.count(), 3u);
+     EXPECT_EQ(buffer[0], 3);
+     EXPECT_EQ(buffer[2], 5);
+ }

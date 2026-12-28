@@ -1,0 +1,8 @@
+{
+  "commit_message": "Add median filter helper",
+  "category": "link_error",
+  "files": [
+    "CMakeLists.txt"
+  ],
+  "explanation": "cpp/src/median.cpp was added but never listed in CMakeLists.txt, so it is not compiled."
+}

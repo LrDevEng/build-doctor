@@ -1,0 +1,33 @@
++ cmake --preset ci
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Debug"
+  SENSORLIB_SANITIZE="ON"
+
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/local/lib/cmake/GTest/GTestConfig.cmake (found version "1.15.2")  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jenkins/agent/workspace/sensorlib/build
++ cmake --build --preset ci
+[1/6] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o
+[2/6] Linking CXX static library libsensorlib.a
+[3/6] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_median.cpp.o
+[4/6] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o
+[5/6] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o
+[6/6] Linking CXX executable sensorlib_tests
+FAILED: sensorlib_tests 
+: && /usr/bin/c++ -g -fsanitize=address,undefined CMakeFiles/sensorlib_tests.dir/cpp/tests/test_median.cpp.o CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o -o sensorlib_tests  libsensorlib.a  /usr/local/lib/libgtest_main.a  /usr/local/lib/libgtest.a && :
+/usr/bin/ld: CMakeFiles/sensorlib_tests.dir/cpp/tests/test_median.cpp.o: in function `Median_IgnoresOutlier_Test::TestBody()':
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_median.cpp:6:(.text+0x1d7): undefined reference to `sensorlib::median(std::vector<double, std::allocator<double> >)'
+/usr/bin/ld: CMakeFiles/sensorlib_tests.dir/cpp/tests/test_median.cpp.o: in function `Median_AveragesMiddlePair_Test::TestBody()':
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_median.cpp:10:(.text+0x753): undefined reference to `sensorlib::median(std::vector<double, std::allocator<double> >)'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+ERROR: script returned exit code 1
+Finished: FAILURE

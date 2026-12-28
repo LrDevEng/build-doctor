@@ -1,0 +1,40 @@
++ cmake --preset ci
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Debug"
+  SENSORLIB_SANITIZE="ON"
+
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/local/lib/cmake/GTest/GTestConfig.cmake (found version "1.15.2")  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jenkins/agent/workspace/sensorlib/build
++ cmake --build --preset ci
+[1/5] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o
+FAILED: CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o 
+/usr/bin/c++  -I/home/jenkins/agent/workspace/sensorlib/cpp/include -g -std=c++17 -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer -MD -MT CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o -MF CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o.d -o CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o -c /home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp
+/home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp: In member function ‘double sensorlib::MovingAverage::update(double)’:
+/home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:11:42: error: ‘class sensorlib::RingBuffer<double>’ has no member named ‘size’; did you mean ‘std::size_t sensorlib::RingBuffer<double>::size_’? (not accessible from this context)
+   11 |     for (std::size_t i = 0; i < samples_.size(); ++i) {
+      |                                          ^~~~
+In file included from /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/moving_average.hpp:5,
+                 from /home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:1:
+/home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:39:17: note: declared private here
+   39 |     std::size_t size_ = 0;
+      |                 ^~~~~
+/home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:14:47: error: ‘class sensorlib::RingBuffer<double>’ has no member named ‘size’; did you mean ‘std::size_t sensorlib::RingBuffer<double>::size_’? (not accessible from this context)
+   14 |     return sum / static_cast<double>(samples_.size());
+      |                                               ^~~~
+/home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:39:17: note: declared private here
+   39 |     std::size_t size_ = 0;
+      |                 ^~~~~
+[2/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o
+[3/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o
+ninja: build stopped: subcommand failed.
+ERROR: script returned exit code 1
+Finished: FAILURE

@@ -1,0 +1,15 @@
+diff --git a/cpp/include/sensorlib/ring_buffer.hpp b/cpp/include/sensorlib/ring_buffer.hpp
+index 5425571..4c7c0b4 100644
+--- a/cpp/include/sensorlib/ring_buffer.hpp
++++ b/cpp/include/sensorlib/ring_buffer.hpp
+@@ -19,7 +19,9 @@ public:
+ 
+     void push(const T& value) {
+         data_[head_] = value;
+-        head_ = (head_ + 1) % data_.size();
++        if (++head_ > data_.size()) {
++            head_ = 0;
++        }
+         if (size_ < data_.size()) {
+             ++size_;
+         }

@@ -1,0 +1,37 @@
+# Jenkins Configuration as Code: applied every time the controller starts.
+jenkins:
+  systemMessage: "build-doctor: local learning setup"
+  numExecutors: 0            # never run builds on the controller
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+        - id: "triage"       # used by the AI agent
+          password: "${JENKINS_TRIAGE_PASSWORD}"
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: "admin"
+            permissions:
+              - "Overall/Administer"
+        - user:
+            name: "triage"   # may look, may not touch
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+  nodes:
+    - permanent:
+        name: "cpp-agent"
+        labelString: "cpp"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 1
+        launcher:
+          inbound:
+            webSocket: true
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
