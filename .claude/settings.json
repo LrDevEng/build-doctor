@@ -1,6 +1,6 @@
 {
   "permissions": {
     "allow": ["Bash(python scripts/check.py)", "Bash(python -m pytest *)"],
-    "deny": ["Read(./jenkins/.env)"]
+    "deny": ["Read(./.env)", "Read(./jenkins/.env)"]
   }
 }
