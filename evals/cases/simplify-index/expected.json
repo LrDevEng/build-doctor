@@ -1,0 +1,8 @@
+{
+  "commit_message": "Simplify RingBuffer index lookup",
+  "category": "test_assertion",
+  "files": [
+    "cpp/include/sensorlib/ring_buffer.hpp"
+  ],
+  "explanation": "head_ is the oldest slot only once the buffer is full. While it is filling, the lookup reads unused slots."
+}

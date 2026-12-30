@@ -1,0 +1,31 @@
++ cmake --preset ci
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.17.0")
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jenkins/agent/workspace/sensorlib/build
++ cmake --build --preset ci
+[1/6] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/ring_buffer.cpp.o
+[2/6] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o
+[3/6] Linking CXX static library libsensorlib.a
+[4/6] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o
+[5/6] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o
+[6/6] Linking CXX executable sensorlib_tests
+FAILED: [code=1] sensorlib_tests 
+: && /usr/bin/c++ -g -fsanitize=address,undefined -Wl,--dependency-file=CMakeFiles/sensorlib_tests.dir/link.d CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o -o sensorlib_tests  libsensorlib.a  /usr/lib/x86_64-linux-gnu/libgtest_main.a  /usr/lib/x86_64-linux-gnu/libgtest.a && :
+/usr/bin/x86_64-linux-gnu-ld.bfd: CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o: in function `RingBuffer_KeepsInsertionOrder_Test::TestBody()':
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:15:(.text+0xa48): undefined reference to `sensorlib::RingBuffer<int>::push(int const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:16:(.text+0xae7): undefined reference to `sensorlib::RingBuffer<int>::push(int const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o: in function `RingBuffer_OverwritesOldestWhenFull_Test::TestBody()':
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:24:(.text+0x1375): undefined reference to `sensorlib::RingBuffer<int>::push(int const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: libsensorlib.a(moving_average.cpp.o): in function `sensorlib::MovingAverage::update(double)':
+/home/jenkins/agent/workspace/sensorlib/cpp/src/moving_average.cpp:8:(.text+0x18d): undefined reference to `sensorlib::RingBuffer<double>::push(double const&)'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+ERROR: script returned exit code 1
+Finished: FAILURE

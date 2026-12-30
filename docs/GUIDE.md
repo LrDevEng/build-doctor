@@ -6,7 +6,7 @@ Each step ends with a **check**. Do not move on until it matches.
 | Steps | You get | Needs |
 |---|---|---|
 | 1-3 | Project running, one failure diagnosed without AI | Python, git |
-| 4-6 | Jenkins building four branches | Docker |
+| 4-6 | Jenkins building seven branches | Docker |
 | 7-9 | The AI agent working and measured | Claude API key |
 | 10-11 | Your own test case, ideas for what's next | |
 
@@ -37,15 +37,15 @@ python scripts/setup.py
 Run the `source` line again in every new terminal. If the setup script asks for your git name and email,
 set them as it says and run it again.
 
-It created random local passwords in `jenkins/.env`, a first commit, and three branches. Each branch
+It created random local passwords in `jenkins/.env`, a first commit, and six branches. Each branch
 holds one plausible change with a bug.
 
-**Check:** `git branch` lists `main`, `add-median`, `faster-wrap` and `rename-size`, and
+**Check:** `git branch` lists `main` and one branch per folder in `evals/cases/`, and
 `python scripts/check.py` ends with `OK`.
 
 ## 3. Diagnose a failure without AI
 
-The logs of all three failures are saved in `evals/cases/`, so you can start without Jenkins:
+The logs of all six failures are saved in `evals/cases/`, so you can start without Jenkins:
 
 ```bash
 python -m triage --baseline case add-median
@@ -100,15 +100,15 @@ docker compose -f jenkins/compose.yaml --profile agent up -d
 4. Set **Project Repository** to `git://git/repo`. No credentials are needed.
 5. Press **Save**.
 
-Jenkins finds the branches, reads the `Jenkinsfile` in each and queues four builds. There is one worker,
+Jenkins finds the branches, reads the `Jenkinsfile` in each and queues seven builds. There is one worker,
 so they run one after another. `git` in the address is the container that shares your repository
 read-only. Jenkins only sees **committed** code.
 
 After you commit something new, open the job and choose **Scan Multibranch Pipeline Now**. A real setup
 would use a webhook for this.
 
-**Check:** `main` passes and the other three fail. Open a failed build and read its **Console Output**.
-Compare *where* each one stops: two fail in Build, one in Test.
+**Check:** `main` passes and the other six fail. Open a failed build and read its **Console Output**.
+Compare *where* each one stops: three fail in Build, three in Test.
 
 ## 7. Run the AI agent
 
@@ -165,14 +165,15 @@ valuable thing to show in a portfolio.
 
 ## 10. Add your own failure
 
-Three cases are too few to prove much. Aim for 20. A good first one is a failing test:
+Six cases are too few to prove much. Aim for 20. A simple first one is a failing test:
 
 ```bash
 git switch -c wrong-average main
 # edit cpp/src/moving_average.cpp: divide by samples_.size() + 1
-git commit -am "Adjust averaging"
+git add cpp CMakeLists.txt              # only the C++ change, including new files
+git commit -m "Adjust averaging"
 mkdir evals/cases/wrong-average
-git diff main > evals/cases/wrong-average/change.patch
+git diff main HEAD > evals/cases/wrong-average/change.patch
 git switch main
 ```
 
@@ -196,6 +197,9 @@ git add evals && git commit -m "Add wrong-average case"
 ```
 
 Without those tools, scan the job in Jenkins instead and save the build's console output as `build.log`.
+
+`check.py` also expects the baseline to get the category right. For a new kind of failure, such as
+`environment`, add a pattern to `triage/baseline.py` first.
 
 More ideas: a missing `#include`, wrong link order, a data race, a missing package on the worker.
 

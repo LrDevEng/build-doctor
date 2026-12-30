@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="6"
+	failures="2"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-30T10:49:35"
+	>
+	<testcase name="MovingAverage.AveragesPartialWindow" classname="MovingAverage.AveragesPartialWindow" time="0.00654714" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = MovingAverage.AveragesPartialWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MovingAverage
+[ RUN      ] MovingAverage.AveragesPartialWindow
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:9: Failure
+Expected equality of these values:
+  filter.update(2.0)
+    Which is: 0
+  2.0
+    Which is: 2
+
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:10: Failure
+Expected equality of these values:
+  filter.update(4.0)
+    Which is: 0
+  3.0
+    Which is: 3
+
+[  FAILED  ] MovingAverage.AveragesPartialWindow (0 ms)
+[----------] 1 test from MovingAverage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] MovingAverage.AveragesPartialWindow
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="MovingAverage.DropsSamplesOutsideWindow" classname="MovingAverage.DropsSamplesOutsideWindow" time="0.00675016" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = MovingAverage.DropsSamplesOutsideWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MovingAverage
+[ RUN      ] MovingAverage.DropsSamplesOutsideWindow
+[       OK ] MovingAverage.DropsSamplesOutsideWindow (0 ms)
+[----------] 1 test from MovingAverage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.StartsEmpty" classname="RingBuffer.StartsEmpty" time="0.00627518" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.StartsEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.StartsEmpty
+[       OK ] RingBuffer.StartsEmpty (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.KeepsInsertionOrder" classname="RingBuffer.KeepsInsertionOrder" time="0.00839288" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.KeepsInsertionOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.KeepsInsertionOrder
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:17: Failure
+Expected equality of these values:
+  buffer[0]
+    Which is: 0
+  1
+
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:18: Failure
+Expected equality of these values:
+  buffer[1]
+    Which is: 1
+  2
+
+[  FAILED  ] RingBuffer.KeepsInsertionOrder (0 ms)
+[----------] 1 test from RingBuffer (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] RingBuffer.KeepsInsertionOrder
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.OverwritesOldestWhenFull" classname="RingBuffer.OverwritesOldestWhenFull" time="0.00817391" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.OverwritesOldestWhenFull
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.OverwritesOldestWhenFull
+[       OK ] RingBuffer.OverwritesOldestWhenFull (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="RingBuffer.RejectsZeroCapacity" classname="RingBuffer.RejectsZeroCapacity" time="0.00694559" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.RejectsZeroCapacity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.RejectsZeroCapacity
+[       OK ] RingBuffer.RejectsZeroCapacity (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+</testsuite>

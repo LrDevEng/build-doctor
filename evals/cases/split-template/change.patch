@@ -1,0 +1,51 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b5c6d0a..bc60667 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -9,6 +9,7 @@ option(SENSORLIB_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
+ 
+ add_library(sensorlib
+   cpp/src/moving_average.cpp
++  cpp/src/ring_buffer.cpp
+ )
+ target_include_directories(sensorlib PUBLIC cpp/include)
+ target_compile_options(sensorlib PUBLIC -Wall -Wextra)
+diff --git a/cpp/include/sensorlib/ring_buffer.hpp b/cpp/include/sensorlib/ring_buffer.hpp
+index 5425571..e308221 100644
+--- a/cpp/include/sensorlib/ring_buffer.hpp
++++ b/cpp/include/sensorlib/ring_buffer.hpp
+@@ -17,13 +17,7 @@ public:
+         }
+     }
+ 
+-    void push(const T& value) {
+-        data_[head_] = value;
+-        head_ = (head_ + 1) % data_.size();
+-        if (size_ < data_.size()) {
+-            ++size_;
+-        }
+-    }
++    void push(const T& value);
+ 
+     const T& operator[](std::size_t index) const {
+         const std::size_t oldest = (head_ + data_.size() - size_) % data_.size();
+diff --git a/cpp/src/ring_buffer.cpp b/cpp/src/ring_buffer.cpp
+new file mode 100644
+index 0000000..a8b4178
+--- /dev/null
++++ b/cpp/src/ring_buffer.cpp
+@@ -0,0 +1,14 @@
++#include "sensorlib/ring_buffer.hpp"
++
++namespace sensorlib {
++
++template <typename T>
++void RingBuffer<T>::push(const T& value) {
++    data_[head_] = value;
++    head_ = (head_ + 1) % data_.size();
++    if (size_ < data_.size()) {
++        ++size_;
++    }
++}
++
++}  // namespace sensorlib

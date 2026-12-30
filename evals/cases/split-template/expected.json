@@ -1,0 +1,9 @@
+{
+  "commit_message": "Move RingBuffer::push out of the header",
+  "category": "link_error",
+  "files": [
+    "cpp/include/sensorlib/ring_buffer.hpp",
+    "cpp/src/ring_buffer.cpp"
+  ],
+  "explanation": "push() is a template defined in a .cpp file, so other files cannot instantiate it."
+}

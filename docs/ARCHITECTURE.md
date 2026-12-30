@@ -30,6 +30,8 @@ git branch ──> Jenkins controller ──> cpp-agent (compiles, tests)
 
 - **The loop is written by hand** instead of using a framework, because it is short and is the thing to learn here.
 - **Evidence must be a real quote.** `submit_diagnosis` is rejected if the quoted line is not in the log or diff.
+- **The answer's format is enforced twice.** `strict` makes the API return every field, but a field can still be
+  empty or contain leaked tags. `triage/tools.py` cuts off the tags and rejects empty fields with a hint.
 - **The model only reads.** It has no shell, cannot start builds, and sees only `cpp/` and the build files.
 - **The triage user in Jenkins is read-only**, and the API key never enters Jenkins, where branch code runs.
 - **Logs are untrusted.** A build can print text aimed at the model. With read-only tools, the worst result is a wrong diagnosis.

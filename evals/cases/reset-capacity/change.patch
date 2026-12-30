@@ -1,0 +1,38 @@
+diff --git a/cpp/include/sensorlib/ring_buffer.hpp b/cpp/include/sensorlib/ring_buffer.hpp
+index 5425571..90a578a 100644
+--- a/cpp/include/sensorlib/ring_buffer.hpp
++++ b/cpp/include/sensorlib/ring_buffer.hpp
+@@ -25,6 +25,15 @@ public:
+         }
+     }
+ 
++    // Changes the capacity. Keeps only the newest value.
++    void reset_capacity(std::size_t capacity) {
++        const T& newest = (*this)[size_ - 1];
++        data_ = std::vector<T>(capacity);
++        head_ = 0;
++        size_ = 0;
++        push(newest);
++    }
++
+     const T& operator[](std::size_t index) const {
+         const std::size_t oldest = (head_ + data_.size() - size_) % data_.size();
+         return data_[(oldest + index) % data_.size()];
+diff --git a/cpp/tests/test_ring_buffer.cpp b/cpp/tests/test_ring_buffer.cpp
+index b72df8f..21ebe95 100644
+--- a/cpp/tests/test_ring_buffer.cpp
++++ b/cpp/tests/test_ring_buffer.cpp
+@@ -31,3 +31,13 @@ TEST(RingBuffer, OverwritesOldestWhenFull) {
+ TEST(RingBuffer, RejectsZeroCapacity) {
+     EXPECT_THROW(RingBuffer<int>(0), std::invalid_argument);
+ }
++
++TEST(RingBuffer, KeepsNewestWhenCapacityChanges) {
++    RingBuffer<int> buffer(2);
++    buffer.push(1);
++    buffer.push(2);
++    buffer.reset_capacity(4);
++    EXPECT_EQ(buffer.capacity(), 4u);
++    EXPECT_EQ(buffer.size(), 1u);
++    EXPECT_EQ(buffer[0], 2);
++}

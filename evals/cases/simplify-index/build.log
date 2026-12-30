@@ -1,0 +1,102 @@
++ cmake --preset ci
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.17.0")
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jenkins/agent/workspace/sensorlib/build
++ cmake --build --preset ci
+[1/5] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o
+[2/5] Linking CXX static library libsensorlib.a
+[3/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o
+[4/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o
+[5/5] Linking CXX executable sensorlib_tests
++ ctest --preset ci --output-junit junit.xml
+Test project /home/jenkins/agent/workspace/sensorlib/build
+    Start 1: MovingAverage.AveragesPartialWindow
+1/6 Test #1: MovingAverage.AveragesPartialWindow .......***Failed    0.01 sec
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = MovingAverage.AveragesPartialWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MovingAverage
+[ RUN      ] MovingAverage.AveragesPartialWindow
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:9: Failure
+Expected equality of these values:
+  filter.update(2.0)
+    Which is: 0
+  2.0
+    Which is: 2
+
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_moving_average.cpp:10: Failure
+Expected equality of these values:
+  filter.update(4.0)
+    Which is: 0
+  3.0
+    Which is: 3
+
+[  FAILED  ] MovingAverage.AveragesPartialWindow (0 ms)
+[----------] 1 test from MovingAverage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] MovingAverage.AveragesPartialWindow
+
+ 1 FAILED TEST
+
+    Start 2: MovingAverage.DropsSamplesOutsideWindow
+2/6 Test #2: MovingAverage.DropsSamplesOutsideWindow ...   Passed    0.01 sec
+    Start 3: RingBuffer.StartsEmpty
+3/6 Test #3: RingBuffer.StartsEmpty ....................   Passed    0.01 sec
+    Start 4: RingBuffer.KeepsInsertionOrder
+4/6 Test #4: RingBuffer.KeepsInsertionOrder ............***Failed    0.01 sec
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.KeepsInsertionOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.KeepsInsertionOrder
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:17: Failure
+Expected equality of these values:
+  buffer[0]
+    Which is: 0
+  1
+
+/home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:18: Failure
+Expected equality of these values:
+  buffer[1]
+    Which is: 1
+  2
+
+[  FAILED  ] RingBuffer.KeepsInsertionOrder (0 ms)
+[----------] 1 test from RingBuffer (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] RingBuffer.KeepsInsertionOrder
+
+ 1 FAILED TEST
+
+    Start 5: RingBuffer.OverwritesOldestWhenFull
+5/6 Test #5: RingBuffer.OverwritesOldestWhenFull .......   Passed    0.01 sec
+    Start 6: RingBuffer.RejectsZeroCapacity
+6/6 Test #6: RingBuffer.RejectsZeroCapacity ............   Passed    0.01 sec
+
+67% tests passed, 2 tests failed out of 6
+
+Total Test time (real) =   0.05 sec
+
+The following tests FAILED:
+	  1 - MovingAverage.AveragesPartialWindow (Failed)
+	  4 - RingBuffer.KeepsInsertionOrder (Failed)
+Errors while running CTest
+ERROR: script returned exit code 8
+Finished: FAILURE

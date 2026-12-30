@@ -1,0 +1,147 @@
++ cmake --preset ci
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.17.0")
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jenkins/agent/workspace/sensorlib/build
++ cmake --build --preset ci
+[1/5] Building CXX object CMakeFiles/sensorlib.dir/cpp/src/moving_average.cpp.o
+[2/5] Linking CXX static library libsensorlib.a
+[3/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_moving_average.cpp.o
+[4/5] Building CXX object CMakeFiles/sensorlib_tests.dir/cpp/tests/test_ring_buffer.cpp.o
+[5/5] Linking CXX executable sensorlib_tests
++ ctest --preset ci --output-junit junit.xml
+Test project /home/jenkins/agent/workspace/sensorlib/build
+    Start 1: MovingAverage.AveragesPartialWindow
+1/7 Test #1: MovingAverage.AveragesPartialWindow .........   Passed    0.01 sec
+    Start 2: MovingAverage.DropsSamplesOutsideWindow
+2/7 Test #2: MovingAverage.DropsSamplesOutsideWindow .....   Passed    0.01 sec
+    Start 3: RingBuffer.StartsEmpty
+3/7 Test #3: RingBuffer.StartsEmpty ......................   Passed    0.01 sec
+    Start 4: RingBuffer.KeepsInsertionOrder
+4/7 Test #4: RingBuffer.KeepsInsertionOrder ..............   Passed    0.01 sec
+    Start 5: RingBuffer.OverwritesOldestWhenFull
+5/7 Test #5: RingBuffer.OverwritesOldestWhenFull .........   Passed    0.01 sec
+    Start 6: RingBuffer.RejectsZeroCapacity
+6/7 Test #6: RingBuffer.RejectsZeroCapacity ..............   Passed    0.01 sec
+    Start 7: RingBuffer.KeepsNewestWhenCapacityChanges
+7/7 Test #7: RingBuffer.KeepsNewestWhenCapacityChanges ...***Failed    0.13 sec
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.KeepsNewestWhenCapacityChanges
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.KeepsNewestWhenCapacityChanges
+=================================================================
+==46935==ERROR: AddressSanitizer: heap-use-after-free on address 0x6fef925e0374 at pc 0x6554f469a310 bp 0x7fffaaffe100 sp 0x7fffaaffe0f0
+READ of size 4 at 0x6fef925e0374 thread T0
+    #0 0x6554f469a30f in sensorlib::RingBuffer<int>::push(int const&) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21
+    #1 0x6554f469b0ba in sensorlib::RingBuffer<int>::reset_capacity(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:34
+    #2 0x6554f4694c03 in RingBuffer_KeepsNewestWhenCapacityChanges_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:39
+    #3 0x6554f46e3986 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9f986) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #4 0x6554f46c8d2d in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84d2d) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #5 0x6554f46c8eb4 in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84eb4) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #6 0x6554f46d3cc6 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8fcc6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #7 0x6554f46d8e3b in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x94e3b) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #8 0x6554f46e3fe6 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9ffe6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #9 0x6554f46c8f49 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84f49) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #10 0x6554f46894d5 in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x454d5) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #11 0x73cf9322a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #12 0x73cf9322a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x6554f4689904 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45904) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+
+0x6fef925e0374 is located 4 bytes inside of 8-byte region [0x6fef925e0370,0x6fef925e0378)
+freed by thread T0 here:
+    #0 0x73cf9432d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+    #1 0x6554f469ff0c in std::__new_allocator<int>::deallocate(int*, unsigned long) /usr/include/c++/15/bits/new_allocator.h:172
+    #2 0x6554f469ddbe in std::allocator_traits<std::allocator<int> >::deallocate(std::allocator<int>&, int*, unsigned long) /usr/include/c++/15/bits/alloc_traits.h:649
+    #3 0x6554f469ddbe in std::_Vector_base<int, std::allocator<int> >::_M_deallocate(int*, unsigned long) /usr/include/c++/15/bits/stl_vector.h:396
+    #4 0x6554f469c630 in std::_Vector_base<int, std::allocator<int> >::~_Vector_base() /usr/include/c++/15/bits/stl_vector.h:375
+    #5 0x6554f469a0db in std::vector<int, std::allocator<int> >::~vector() /usr/include/c++/15/bits/stl_vector.h:805
+    #6 0x6554f469eb92 in std::vector<int, std::allocator<int> >::_M_move_assign(std::vector<int, std::allocator<int> >&&, std::integral_constant<bool, true>) /usr/include/c++/15/bits/stl_vector.h:2271
+    #7 0x6554f469cfea in std::vector<int, std::allocator<int> >::operator=(std::vector<int, std::allocator<int> >&&) /usr/include/c++/15/bits/stl_vector.h:838
+    #8 0x6554f469af10 in sensorlib::RingBuffer<int>::reset_capacity(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:31
+    #9 0x6554f4694c03 in RingBuffer_KeepsNewestWhenCapacityChanges_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:39
+    #10 0x6554f46e3986 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9f986) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #11 0x6554f46c8d2d in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84d2d) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #12 0x6554f46c8eb4 in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84eb4) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #13 0x6554f46d3cc6 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8fcc6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #14 0x6554f46d8e3b in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x94e3b) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #15 0x6554f46e3fe6 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9ffe6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #16 0x6554f46c8f49 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84f49) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #17 0x6554f46894d5 in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x454d5) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #18 0x73cf9322a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #19 0x73cf9322a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0x6554f4689904 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45904) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+
+previously allocated by thread T0 here:
+    #0 0x73cf9432c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+    #1 0x6554f46a1314 in std::__new_allocator<int>::allocate(unsigned long, void const*) /usr/include/c++/15/bits/new_allocator.h:151
+    #2 0x6554f469fe9d in std::allocator_traits<std::allocator<int> >::allocate(std::allocator<int>&, unsigned long) /usr/include/c++/15/bits/alloc_traits.h:614
+    #3 0x6554f469fe9d in std::_Vector_base<int, std::allocator<int> >::_M_allocate(unsigned long) /usr/include/c++/15/bits/stl_vector.h:387
+    #4 0x6554f469efa5 in std::_Vector_base<int, std::allocator<int> >::_M_create_storage(unsigned long) /usr/include/c++/15/bits/stl_vector.h:405
+    #5 0x6554f469db24 in std::_Vector_base<int, std::allocator<int> >::_Vector_base(unsigned long, std::allocator<int> const&) /usr/include/c++/15/bits/stl_vector.h:341
+    #6 0x6554f469c3c8 in std::vector<int, std::allocator<int> >::vector(unsigned long, std::allocator<int> const&) /usr/include/c++/15/bits/stl_vector.h:587
+    #7 0x6554f4699c45 in sensorlib::RingBuffer<int>::RingBuffer(unsigned long) /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:14
+    #8 0x6554f4694ac8 in RingBuffer_KeepsNewestWhenCapacityChanges_Test::TestBody() /home/jenkins/agent/workspace/sensorlib/cpp/tests/test_ring_buffer.cpp:36
+    #9 0x6554f46e3986 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9f986) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #10 0x6554f46c8d2d in testing::Test::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84d2d) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #11 0x6554f46c8eb4 in testing::TestInfo::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84eb4) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #12 0x6554f46d3cc6 in testing::TestSuite::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x8fcc6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #13 0x6554f46d8e3b in testing::internal::UnitTestImpl::RunAllTests() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x94e3b) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #14 0x6554f46e3fe6 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x9ffe6) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #15 0x6554f46c8f49 in testing::UnitTest::Run() (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x84f49) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #16 0x6554f46894d5 in main (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x454d5) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+    #17 0x73cf9322a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #18 0x73cf9322a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0x6554f4689904 in _start (/home/jenkins/agent/workspace/sensorlib/build/sensorlib_tests+0x45904) (BuildId: 5ff6e1e3e6cf8c372b7f47f1a7a60eb6a088d415)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/jenkins/agent/workspace/sensorlib/cpp/include/sensorlib/ring_buffer.hpp:21 in sensorlib::RingBuffer<int>::push(int const&)
+Shadow bytes around the buggy address:
+  0x6fef925e0080: fa fa 00 fa fa fa 00 fa fa fa fd fa fa fa fd fa
+  0x6fef925e0100: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa 00 00
+  0x6fef925e0180: fa fa 00 fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x6fef925e0200: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa fd fd
+  0x6fef925e0280: fa fa fd fa fa fa 00 fa fa fa fd fd fa fa 00 fa
+=>0x6fef925e0300: fa fa 00 fa fa fa 00 fa fa fa 00 00 fa fa[fd]fa
+  0x6fef925e0380: fa fa 00 00 fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fef925e0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fef925e0480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fef925e0500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fef925e0580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==46935==ABORTING
+
+
+86% tests passed, 1 tests failed out of 7
+
+Total Test time (real) =   0.18 sec
+
+The following tests FAILED:
+	  7 - RingBuffer.KeepsNewestWhenCapacityChanges (Failed)
+Errors while running CTest
+ERROR: script returned exit code 8
+Finished: FAILURE

@@ -1,0 +1,8 @@
+{
+  "commit_message": "Add RingBuffer::reset_capacity",
+  "category": "memory_error",
+  "files": [
+    "cpp/include/sensorlib/ring_buffer.hpp"
+  ],
+  "explanation": "newest is a reference into the old vector, which is freed before push() reads it."
+}

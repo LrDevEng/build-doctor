@@ -1,0 +1,13 @@
+diff --git a/cpp/include/sensorlib/ring_buffer.hpp b/cpp/include/sensorlib/ring_buffer.hpp
+index 5425571..72114dc 100644
+--- a/cpp/include/sensorlib/ring_buffer.hpp
++++ b/cpp/include/sensorlib/ring_buffer.hpp
+@@ -26,7 +26,7 @@ public:
+     }
+ 
+     const T& operator[](std::size_t index) const {
+-        const std::size_t oldest = (head_ + data_.size() - size_) % data_.size();
++        const std::size_t oldest = head_;  // the next slot to overwrite is the oldest
+         return data_[(oldest + index) % data_.size()];
+     }
+ 
